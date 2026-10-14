@@ -80,6 +80,8 @@ public class EmployeeController {
     @PostMapping()
     @ApiOperation("新增员工")
     public Result save( @RequestBody EmployeeDTO EmployeeDTO) {
+        log.info("新增员工{}",EmployeeDTO);
+        employeeService.save(EmployeeDTO);
         return null;
     }
 
