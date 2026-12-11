@@ -94,4 +94,35 @@ public class EmployeeController {
         PageResult pageResult =  employeeService.pageQuery(employeePageQueryDTO);
         return Result.success(pageResult);
     }
+    /**
+     * 员工启用禁用
+     */
+    @PostMapping("/status/{status}")
+    @ApiOperation("员工启用禁用账号")
+    public Result startOrStop( @PathVariable Integer status,Long id) {
+        employeeService.startOrStop(status,id);
+        return Result.success();
+    }
+    /**
+     * 查看员工详情
+     */
+    @GetMapping("/{id}")
+    @ApiOperation("查看员工详情")
+    public Result<Employee> getById(@PathVariable Long id) {
+        Employee employee =  employeeService.getById(id);
+        return Result.success(employee);
+
+    }
+
+    /**
+     * 编辑员工信息
+     * @param employeeDTO
+     * @return
+     */
+    @PutMapping
+    @ApiOperation("编辑员工信息")
+    public Result update( @RequestBody EmployeeDTO employeeDTO) {
+        employeeService.update(employeeDTO);
+        return Result.success();
+    }
 }
