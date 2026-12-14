@@ -6,3 +6,8 @@ sky:
     database: sky_take_out
     username: root
     password: wb3068411
+  alioss:
+    endpoint:
+    access-key-id:
+    access-key-secret:
+    bucket-name:
