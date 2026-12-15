@@ -4,3 +4,9 @@
 *.class
 *Test.java
 **/test/
+
+# 本地私密配置（含 OSS AccessKey 等）
+**/application-local.yml
+**/application-local.yaml
+**/*.local.yml
+**/*.local.yaml

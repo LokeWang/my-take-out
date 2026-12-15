@@ -3,7 +3,8 @@ server:
 
 spring:
   profiles:
-    active: dev
+    # local 用于加载本地密钥（application-local.yml），该文件不进 Git
+    active: dev,local
   main:
     allow-circular-references: true
   datasource:
@@ -37,8 +38,3 @@ sky:
     admin-ttl: 7200000
     # 设置前端传递过来的令牌名称
     admin-token-name: token
-  alioss:
-    endpoint: ${sky.alioss.endpoint}
-    access-key-id: ${sky.alioss.access-key-id}
-    access-key-secret: ${sky.alioss.access-key-secret}
-    bucket-name: ${sky.alioss.bucket-name}
